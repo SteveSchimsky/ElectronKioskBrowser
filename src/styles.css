@@ -1,0 +1,72 @@
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body {
+  background: #f4f6f8;
+  color: #202a35;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.toolbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 22px;
+  background: #fff;
+  border-bottom: 1px solid #e4e9ef;
+  box-shadow: 0 2px 9px rgb(23 39 56 / 7%);
+  position: relative;
+  z-index: 1;
+}
+.controls { display: flex; gap: 7px; flex: 0 0 auto; }
+.icon-button {
+  border: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #f0f3f6;
+  color: #334455;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.icon-button:hover:not(:disabled) { background: #e0e9f4; color: #1769aa; }
+.icon-button:disabled { opacity: .38; cursor: default; }
+.home-button { font-size: 22px; }
+.address-form {
+  min-width: 100px;
+  height: 42px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 5px 0 14px;
+  border: 1px solid #dfe5eb;
+  border-radius: 13px;
+  background: #f7f9fb;
+}
+.address-form:focus-within { border-color: #6ca9e2; box-shadow: 0 0 0 3px rgb(57 137 210 / 12%); }
+.lock { color: #728294; font-size: 21px; transform: rotate(-35deg); }
+#address { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #263545; font-size: 14px; }
+#address::placeholder { color: #8b98a6; }
+.go-button {
+  border: 0;
+  border-radius: 9px;
+  padding: 8px 15px;
+  color: white;
+  background: #287bc1;
+  font-weight: 600;
+  cursor: pointer;
+}
+.go-button:hover { background: #1769aa; }
+.status { flex: 0 1 190px; min-width: 55px; display: flex; align-items: center; gap: 8px; color: #718092; font-size: 12px; }
+#status-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spinner { width: 13px; height: 13px; border: 2px solid #d7e4f0; border-top-color: #287bc1; border-radius: 50%; animation: spin .7s linear infinite; }
+.spinner[hidden] { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 700px) {
+  .toolbar { gap: 10px; padding: 0 10px; }
+  .controls { gap: 4px; }
+  .icon-button { width: 34px; height: 36px; }
+  .status { display: none; }
+}
